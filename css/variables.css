@@ -1,0 +1,24 @@
+:root {
+  /* Цветовая палитра */
+  --color-primary-dark: #1a1a1a;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-bg-light: #f5f5f5;
+  --color-bg-gray: #eaeaea;
+  --color-text-muted: #888888;
+  --color-border: #000000;
+
+  /* Типографика */
+  --font-family-base: 'Montserrat', sans-serif;
+  --letter-spacing-wide: 0.15em;
+
+  /* Сетки и слои */
+  --container-max-width: 1200px;
+  --container-padding: 20px;
+  --z-header: 1000;
+  --z-modal: 1100;
+
+  /* Переходы */
+  --transition-fast: 0.25s ease;
+  --transition-normal: 0.4s ease;
+}
