@@ -1,3 +1,200 @@
 @import './reset.css';
 @import './variables.css';
 @import './global.css';
+
+/* ============ ХЕДЕР ============ */
+.header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--z-header);
+  background-color: transparent;
+  transition:
+    background-color var(--transition-normal),
+    box-shadow var(--transition-normal),
+    backdrop-filter var(--transition-normal);
+}
+/* Состояние при скролле — добавляется через JS */
+.header.is-scrolled {
+  background-color: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+.logo {
+  color: var(--color-white);
+  transition: color var(--transition-fast);
+}
+
+.logo__icon {
+  width: 44px;
+  height: 44px;
+}
+/* Навигация (desktop) */
+.nav {
+  display: none;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav__list {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav__link {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-white);
+  transition: opacity var(--transition-fast);
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: -6px;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-fast);
+}
+
+.nav__link:hover::after,
+.nav__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.nav__link:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+/* ============ БУРГЕР ============ */
+.burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 40px;
+  height: 40px;
+  margin-inline-start: auto;
+}
+
+.burger__line {
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-inline: auto;
+  background-color: var(--color-white);
+  transition:
+    transform var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.burger.is-active .burger__line:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.burger.is-active .burger__line:nth-child(2) {
+  opacity: 0;
+}
+
+.burger.is-active .burger__line:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+/* ============ МОБИЛЬНОЕ МЕНЮ ============ */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(10, 10, 10, 0.96);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--transition-normal),
+    visibility var(--transition-normal);
+}
+
+.mobile-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-menu__inner {
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.mobile-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-block-end: 3rem;
+}
+
+.mobile-menu__link {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: 0.05em;
+}
+
+.mobile-menu__cta {
+  width: 100%;
+}
+/* ============ ПРОГРЕСС-БАР ============ */
+.header__progress {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.header.is-scrolled .header__progress {
+  opacity: 1;
+}
+
+.header__progress-line {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background-color: var(--color-white);
+}
+/* ============ ДЕСКТОП ============ */
+@media (min-width: 768px) {
+  .nav {
+    display: flex;
+  }
+
+  .burger {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+}
+
+/* Блокировка скролла при открытом меню */
+body.is-locked {
+  overflow: hidden;
+}
