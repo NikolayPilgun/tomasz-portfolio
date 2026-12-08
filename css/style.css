@@ -30,6 +30,10 @@
 }
 
 .logo {
+  color: var(--color-black);
+  transition: color var(--transition-fast);
+}
+.header.is-scrolled .logo {
   color: var(--color-white);
   transition: color var(--transition-fast);
 }
@@ -117,7 +121,10 @@
 /* ============ МОБИЛЬНОЕ МЕНЮ ============ */
 .mobile-menu {
   position: fixed;
-  inset: 0;
+  top: 80px;
+  left: 0;
+  right: 0;
+
   z-index: var(--z-modal);
   display: flex;
   align-items: center;
@@ -198,4 +205,144 @@
 /* Блокировка скролла при открытом меню */
 body.is-locked {
   overflow: hidden;
+}
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  padding-block: 100px 0;
+  overflow: hidden;
+  background-color: var(--color-black);
+  isolation: isolate;
+}
+
+/* Диагональный светлый фон */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-bg-light);
+  clip-path: polygon(0 0, 42% 0, 78% 100%, 0 100%);
+}
+
+.hero__container {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
+  gap: 2rem;
+}
+
+.hero__content {
+  padding-block-end: 3rem;
+}
+
+.hero__greeting {
+  margin-block-end: 0.5rem;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-primary-dark);
+}
+
+.hero__subtitle {
+  margin-block-start: 0.75rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* Соцсети */
+.socials {
+  display: flex;
+  gap: 0.75rem;
+  margin-block-start: 2rem;
+}
+
+.socials__link {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  color: var(--color-white);
+  background-color: #4a4a4a;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.socials__link:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-3px);
+}
+
+.socials__link:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+/* Фото */
+.hero__media {
+  position: relative;
+  margin: 0;
+  justify-self: center;
+  max-width: 420px;
+}
+
+.hero__photo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.hero__caption {
+  position: absolute;
+  inset-block-end: 1.5rem;
+  inset-inline-end: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: right;
+  color: var(--color-primary-dark);
+  opacity: 0.75;
+}
+
+/* ============ ДЕСКТОП ============ */
+@media (min-width: 992px) {
+  .hero {
+    align-items: stretch;
+  }
+
+  .hero__container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 0;
+  }
+
+  .hero__content {
+    align-self: center;
+    padding-block-end: 0;
+  }
+
+  .hero__bg {
+    clip-path: polygon(0 0, 45% 0, 68% 100%, 0 100%);
+  }
+
+  .hero__media {
+    justify-self: end;
+    max-width: 620px;
+  }
+
+  .hero__photo {
+    max-height: 88vh;
+  }
 }
