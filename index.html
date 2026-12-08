@@ -18,7 +18,83 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <!-- Хедер и секции будем добавлять пошагово -->
+    <!-- ===== Хедер ===== -->
+    <header class="header" id="header" data-header>
+      <div class="header__container container">
+        <!-- Логотип -->
+        <a class="header__logo logo" href="#hero" aria-label="Tomasz Gajda — на главную">
+          <svg
+            class="logo__icon"
+            viewBox="0 0 44 44"
+            width="44"
+            height="44"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M4 4h16M4 4v16M4 4l14 14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            />
+            <path
+              d="M26 26h14M26 26v14M26 26l14 14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            />
+            <path
+              d="M40 4H28a4 4 0 0 0-4 4v4M4 40h12a4 4 0 0 0 4-4v-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            />
+          </svg>
+        </a>
+
+        <!-- Основная навигация (десктоп) -->
+        <nav class="header__nav nav" aria-label="Основная навигация">
+          <ul class="nav__list">
+            <li class="nav__item"><a class="nav__link" href="#about">About me</a></li>
+            <li class="nav__item"><a class="nav__link" href="#skills">Skills</a></li>
+            <li class="nav__item"><a class="nav__link" href="#portfolio">Portfolio</a></li>
+          </ul>
+          <a class="nav__cta btn btn--light" href="#contact">CONTACT ME</a>
+        </nav>
+
+        <!-- Бургер (мобилка) -->
+        <button
+          class="header__burger burger"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          data-burger
+        >
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+
+      <div class="header__progress" aria-hidden="true">
+        <span class="header__progress-line" data-progress></span>
+      </div>
+    </header>
+
+    <!-- Мобильное меню-оверлей -->
+    <div class="mobile-menu" id="mobile-menu" data-menu aria-hidden="true">
+      <div class="mobile-menu__inner">
+        <nav aria-label="Мобильная навигация">
+          <ul class="mobile-menu__list">
+            <li><a class="mobile-menu__link" href="#about">About me</a></li>
+            <li><a class="mobile-menu__link" href="#skills">Skills</a></li>
+            <li><a class="mobile-menu__link" href="#portfolio">Portfolio</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn--light mobile-menu__cta" href="#contact">CONTACT ME</a>
+      </div>
+    </div>
 
     <script src="js/main.js"></script>
   </body>
