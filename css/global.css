@@ -1,4 +1,5 @@
 /* ============ ГЛОБАЛЬНЫЕ УТИЛИТЫ ============ */
+
 .container {
   width: 100%;
   max-width: var(--container-max-width);
