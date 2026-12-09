@@ -345,3 +345,178 @@ body.is-locked {
     max-height: 88vh;
   }
 }
+/* ============ ОБЩИЕ КОМПОНЕНТЫ ============ */
+
+/* Плашка-заголовок секции в рамке */
+.section-title {
+  display: table;
+  margin-inline: auto;
+  margin-block-end: 2.5rem;
+  padding: 0.6rem 1.6rem;
+  font-size: clamp(1.25rem, 3vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+  background-color: transparent;
+  border: 5px solid var(--color-border);
+}
+
+.section-title--light {
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+/* Ссылка в стиле | TEXT | */
+.link-line {
+  position: relative;
+  display: inline-block;
+  padding-inline: 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: inherit;
+  transition: opacity var(--transition-fast);
+}
+
+.link-line::before,
+.link-line::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: 3px;
+  background-color: currentColor;
+  transition: transform var(--transition-fast);
+}
+
+.link-line::before {
+  inset-inline-start: 0;
+}
+.link-line::after {
+  inset-inline-end: 0;
+}
+
+.link-line:hover::before {
+  transform: translateX(-4px);
+}
+.link-line:hover::after {
+  transform: translateX(4px);
+}
+
+/* Декоративный разделитель */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 3.5rem;
+  color: var(--color-primary-dark);
+}
+
+.divider__line {
+  flex: 1;
+  height: 2px;
+  background-color: currentColor;
+}
+
+.divider__chevrons {
+  width: 48px;
+  height: 20px;
+  background-image: repeating-linear-gradient(-75deg, currentColor 0 2px, transparent 2px 8px);
+  clip-path: polygon(0 0, 35% 0, 65% 100%, 30% 100%, 0 100%);
+}
+
+/* ============ IT BERRIES ============ */
+.berries {
+  padding-block: 5rem;
+  background-color: var(--color-primary-dark);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.berries__text {
+  max-width: 780px;
+  margin-inline: auto;
+  margin-block-end: 2.5rem;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ============ ABOUT ME ============ */
+.about {
+  padding-block: 5rem;
+  background: linear-gradient(180deg, #fafafa 0%, var(--color-bg-gray) 100%);
+  text-align: center;
+}
+
+.about__text {
+  max-width: 720px;
+  margin-inline: auto;
+  margin-block-end: 2.5rem;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+/* Услуги */
+.services {
+  display: grid;
+  gap: 3rem;
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.services__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.services__icon {
+  color: #bdbdbd;
+  flex-shrink: 0;
+}
+
+.services__icon svg {
+  width: 56px;
+  height: 56px;
+}
+
+.services__title {
+  margin-block-end: 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.services__text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #4a4a4a;
+}
+
+@media (min-width: 768px) {
+  .berries,
+  .about {
+    padding-block: 7rem;
+  }
+
+  .about__text {
+    font-size: 1rem;
+  }
+
+  .services {
+    max-width: 720px;
+    gap: 3.5rem;
+  }
+
+  .services__icon svg {
+    width: 72px;
+    height: 72px;
+  }
+}
+section[id] {
+  scroll-margin-top: 80px;
+}
