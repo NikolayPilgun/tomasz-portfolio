@@ -33,3 +33,6 @@
   background-color: var(--color-bg-gray);
   transform: translateY(-2px);
 }
+section[id] {
+  scroll-margin-top: 80px;
+}
