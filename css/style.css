@@ -3,7 +3,6 @@
 @import './global.css';
 
 /* ============ ХЕДЕР ============ */
-
 .header {
   position: fixed;
   inset-block-start: 0;
