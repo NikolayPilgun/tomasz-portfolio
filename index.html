@@ -527,6 +527,198 @@
         </div>
       </div>
     </section>
+    <!-- ============ PORTFOLIO ============ -->
+    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="portfolio__banner">
+        <img
+          class="portfolio__banner-img"
+          src="assets/images/portfolio-bg.jpg"
+          alt=""
+          width="1920"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+        <h2 class="section-title section-title--light portfolio__title" id="portfolio-title">
+          PORTFOLIO
+        </h2>
+      </div>
+
+      <div class="portfolio__container container">
+        <!-- Табы -->
+        <div class="portfolio__tabs" role="tablist" aria-label="Фильтр портфолио">
+          <button
+            class="portfolio__tab"
+            type="button"
+            role="tab"
+            id="tab-all"
+            aria-selected="true"
+            aria-controls="portfolio-panel"
+            data-filter="all"
+          >
+            ALL
+          </button>
+          <button
+            class="portfolio__tab"
+            type="button"
+            role="tab"
+            id="tab-coded"
+            aria-selected="false"
+            aria-controls="portfolio-panel"
+            tabindex="-1"
+            data-filter="coded"
+          >
+            CODED
+          </button>
+          <button
+            class="portfolio__tab"
+            type="button"
+            role="tab"
+            id="tab-designed"
+            aria-selected="false"
+            aria-controls="portfolio-panel"
+            tabindex="-1"
+            data-filter="designed"
+          >
+            DESIGNED
+          </button>
+        </div>
+
+        <!-- Панель с карточками -->
+        <div
+          class="portfolio__panel"
+          id="portfolio-panel"
+          role="tabpanel"
+          aria-labelledby="tab-all"
+          tabindex="0"
+        >
+          <ul class="portfolio__grid" data-cards>
+            <li class="work" data-category="coded">
+              <img
+                class="work__img"
+                src="assets/images/work-1.jpg"
+                alt="Сайт автосервиса — превью"
+                width="800"
+                height="560"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="work__overlay">
+                <p class="work__tags">coded</p>
+                <h3 class="work__title">autodom.</h3>
+                <p class="work__desc">Landing page for a car service</p>
+                <div class="work__actions">
+                  <a class="link-line link-line--light" href="#">DEMO</a>
+                  <a class="link-line link-line--light" href="#">MORE</a>
+                </div>
+              </div>
+            </li>
+            <li class="work" data-category="coded">
+              <img
+                class="work__img"
+                src="assets/images/work-2.jpg"
+                alt="Сайт автосервиса — превью"
+                width="800"
+                height="560"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="work__overlay">
+                <p class="work__tags">coded</p>
+                <h3 class="work__title">autodom.</h3>
+                <p class="work__desc">Landing page for a car service</p>
+                <div class="work__actions">
+                  <a class="link-line link-line--light" href="#">DEMO</a>
+                  <a class="link-line link-line--light" href="#">MORE</a>
+                </div>
+              </div>
+            </li>
+            <li class="work" data-category="designed">
+              <img
+                class="work__img"
+                src="assets/images/work-3.jpg"
+                alt="Неоновая 3D-абстракция — превью проекта"
+                width="800"
+                height="560"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="work__overlay">
+                <p class="work__tags">designed</p>
+                <h3 class="work__title">neon.</h3>
+                <p class="work__desc">3D-concept for a music label</p>
+                <div class="work__actions">
+                  <a class="link-line link-line--light" href="#">DEMO</a>
+                  <a class="link-line link-line--light" href="#">MORE</a>
+                </div>
+              </div>
+            </li>
+            <li class="work" data-category="designed">
+              <img
+                class="work__img"
+                src="assets/images/work-4.jpg"
+                alt="Неоновая 3D-абстракция — превью проекта"
+                width="800"
+                height="560"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="work__overlay">
+                <p class="work__tags">designed</p>
+                <h3 class="work__title">neon.</h3>
+                <p class="work__desc">3D-concept for a music label</p>
+                <div class="work__actions">
+                  <a class="link-line link-line--light" href="#">DEMO</a>
+                  <a class="link-line link-line--light" href="#">MORE</a>
+                </div>
+              </div>
+            </li>
+            <li class="work" data-category="designed">
+              <img
+                class="work__img"
+                src="assets/images/work-5.jpg"
+                alt="Неоновая 3D-абстракция — превью проекта"
+                width="800"
+                height="560"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="work__overlay">
+                <p class="work__tags">designed</p>
+                <h3 class="work__title">neon.</h3>
+                <p class="work__desc">3D-concept for a music label</p>
+                <div class="work__actions">
+                  <a class="link-line link-line--light" href="#">DEMO</a>
+                  <a class="link-line link-line--light" href="#">MORE</a>
+                </div>
+              </div>
+            </li>
+            <li class="work" data-category="designed">
+              <img
+                class="work__img"
+                src="assets/images/work-6.jpg"
+                alt="Неоновая 3D-абстракция — превью проекта"
+                width="800"
+                height="560"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="work__overlay">
+                <p class="work__tags">designed</p>
+                <h3 class="work__title">neon.</h3>
+                <p class="work__desc">3D-concept for a music label</p>
+                <div class="work__actions">
+                  <a class="link-line link-line--light" href="#">DEMO</a>
+                  <a class="link-line link-line--light" href="#">MORE</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <p class="portfolio__note">And many more to come!</p>
+        </div>
+      </div>
+    </section>
 
     <script src="js/main.js"></script>
   </body>
