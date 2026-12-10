@@ -627,3 +627,215 @@ body.is-locked {
     height: 72px;
   }
 }
+/* ============ PORTFOLIO ============ */
+.portfolio {
+  background-color: var(--color-white);
+}
+
+/* Баннер с фото и плашкой */
+.portfolio__banner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  overflow: hidden;
+}
+
+.portfolio__banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.portfolio__banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.portfolio__title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.portfolio__container {
+  padding-block: 4rem 5rem;
+}
+
+/* Табы */
+.portfolio__tabs {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-block-end: 3rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.portfolio__tab {
+  position: relative;
+  padding-block: 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: #8a8a8a;
+  transition: color var(--transition-fast);
+}
+
+.portfolio__tab::after {
+  content: '';
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 0;
+  height: 3px;
+  background-color: var(--color-primary-dark);
+  transform: scaleX(0);
+  transition: transform var(--transition-fast);
+}
+
+.portfolio__tab[aria-selected='true'] {
+  color: var(--color-primary-dark);
+}
+
+.portfolio__tab[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+
+.portfolio__tab:hover {
+  color: var(--color-primary-dark);
+}
+
+.portfolio__tab:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 4px;
+}
+
+/* Сетка карточек */
+.portfolio__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* Карточка работы */
+.work {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--work-bg, #2b2b2b);
+  cursor: pointer;
+}
+
+.work.is-hidden {
+  display: none;
+}
+
+.work__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+/* Оверлей */
+.work__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.75rem;
+  color: var(--color-white);
+  background-color: rgba(107, 78, 230, 0.94);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.work__tags {
+  margin-block-end: 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.work__title {
+  margin-block-end: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.work__desc {
+  max-width: 26ch;
+  margin-block-end: 1.5rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.work__actions {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.link-line--light {
+  color: var(--color-white);
+}
+
+/* Ховер — только для устройств с точным указателем */
+@media (hover: hover) and (pointer: fine) {
+  .work:hover .work__overlay,
+  .work:focus-within .work__overlay {
+    opacity: 1;
+  }
+
+  .work:hover .work__img {
+    transform: scale(1.06);
+  }
+}
+
+/* На тачах — оверлей не прячем полностью, чтобы контент был доступен */
+@media (hover: none) {
+  .work__overlay {
+    opacity: 1;
+    background-color: rgba(107, 78, 230, 0.72);
+  }
+}
+
+.portfolio__note {
+  margin-block-start: 3rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .portfolio__banner {
+    min-height: 340px;
+  }
+
+  .portfolio__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio__banner {
+    min-height: 420px;
+  }
+
+  .portfolio__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .portfolio__container {
+    padding-block: 5rem 6rem;
+  }
+}
