@@ -83,3 +83,68 @@
     if (e.target === menu) toggleMenu(false);
   });
 })();
+/**
+ * Portfolio: фильтрация карточек по табам
+ */
+(function initPortfolioFilter() {
+  const tabs = Array.from(document.querySelectorAll('.portfolio__tab'));
+  const cards = Array.from(document.querySelectorAll('[data-cards] .work'));
+  const panel = document.getElementById('portfolio-panel');
+  if (!tabs.length || !cards.length) return;
+
+  function applyFilter(filter) {
+    cards.forEach((card) => {
+      const categories = card.dataset.category.split(/\s+/);
+      const matches = filter === 'all' || categories.includes(filter);
+      card.classList.toggle('is-hidden', !matches);
+    });
+
+    // Обновляем aria-labelledby панели на активный таб
+    const activeTab = tabs.find((t) => t.dataset.filter === filter);
+    if (activeTab && panel) {
+      panel.setAttribute('aria-labelledby', activeTab.id);
+    }
+  }
+
+  function activateTab(tab, { focus = true } = {}) {
+    tabs.forEach((t) => {
+      const isActive = t === tab;
+      t.setAttribute('aria-selected', String(isActive));
+      t.tabIndex = isActive ? 0 : -1;
+    });
+
+    applyFilter(tab.dataset.filter);
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => activateTab(tab, { focus: false }));
+  });
+
+  // Клавиатурная навигация внутри tablist
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('keydown', (e) => {
+      let nextIndex = null;
+
+      switch (e.key) {
+        case 'ArrowRight':
+          nextIndex = (index + 1) % tabs.length;
+          break;
+        case 'ArrowLeft':
+          nextIndex = (index - 1 + tabs.length) % tabs.length;
+          break;
+        case 'Home':
+          nextIndex = 0;
+          break;
+        case 'End':
+          nextIndex = tabs.length - 1;
+          break;
+        default:
+          return;
+      }
+
+      e.preventDefault();
+      activateTab(tabs[nextIndex]);
+    });
+  });
+})();
