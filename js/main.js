@@ -148,3 +148,115 @@
     });
   });
 })();
+/**
+ * Секция Contact: кастомная валидация и отправка формы
+ */
+(function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('form-status');
+  if (!form) return;
+
+  const inputs = form.querySelectorAll('.form__input');
+
+  function validateInput(input) {
+    const errorEl = input.parentElement.querySelector('.form__error');
+    let errorMessage = '';
+
+    if (input.validity.valueMissing) {
+      errorMessage = 'This field is required';
+    } else if (input.validity.typeMismatch && input.type === 'email') {
+      errorMessage = 'Please enter a valid email address';
+    }
+
+    if (errorMessage) {
+      input.classList.add('has-error');
+      if (errorEl) errorEl.textContent = errorMessage;
+      return false;
+    } else {
+      input.classList.remove('has-error');
+      if (errorEl) errorEl.textContent = '';
+      return true;
+    }
+  }
+
+  // Очистка ошибки на лету при вводе
+  inputs.forEach((input) => {
+    input.addEventListener('input', () => {
+      if (input.classList.contains('has-error')) {
+        validateInput(input);
+      }
+    });
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    let isFormValid = true;
+    inputs.forEach((input) => {
+      if (!validateInput(input)) {
+        isFormValid = false;
+      }
+    });
+
+    if (!isFormValid) {
+      // Ставим фокус на первое ошибочное поле
+      const firstInvalid = form.querySelector('.has-error');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    // Имитация асинхронной отправки формы на сервер (Production-паттерн)
+    const submitBtn = form.querySelector('.form__submit');
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.5';
+    if (statusEl) {
+      statusEl.className = 'form__status';
+      statusEl.textContent = 'Sending message...';
+    }
+
+    try {
+      // Имитируем сетевую задержку 1.2 секунды
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+
+      // Если подключен реальный бэкенд:
+      // const response = await fetch('/api/contact', { method: 'POST', body: new FormData(form) });
+
+      if (statusEl) {
+        statusEl.classList.add('is-success');
+        statusEl.textContent = 'Thank you! Your message has been sent successfully.';
+      }
+      form.reset();
+    } catch (err) {
+      if (statusEl) {
+        statusEl.classList.add('is-error');
+        statusEl.textContent = 'Something went wrong. Please try again later.';
+      }
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = '1';
+    }
+  });
+})();
+
+/**
+ * Footer: плавный скролл наверх и актуальный год
+ */
+(function initFooter() {
+  // Динамический год копирайта
+  const yearEl = document.getElementById('current-year');
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+
+  // Плавный скролл Back to Top
+  const backToTopBtn = document.getElementById('back-to-top');
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    });
+  }
+})();
